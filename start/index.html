@@ -28,6 +28,14 @@
   .wrap { max-width: 680px; margin: 0 auto; padding: 0 20px; }
   .top { padding: 22px 0 6px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .studio { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+  .brand svg { flex: none; }
+  .brand b { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1; }
+  .brand small { display: block; font-size: 9.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--soft); margin-top: 3px; }
+  .sending { display: none; border: 1px solid var(--line); background: #fff; border-radius: 14px; padding: 14px; font-size: 14px; color: var(--soft); text-align: center; }
+  .sending.on { display: block; }
+  .sending .bar { margin-top: 10px; }
+  .sending.err { border-color: var(--warn); color: var(--warn); background: #fbf2ef; text-align: left; }
   .saved { font-size: 12px; color: var(--ok); opacity: 0; transition: opacity .3s; }
   .saved.on { opacity: 1; }
   h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; margin: 0; }
@@ -122,7 +130,7 @@
 <div class="wrap">
   <div class="top"><span class="studio" data-studio></span><span class="saved" data-saved>Saved ✓</span></div>
   <main id="app"></main>
-  <p class="foot">Your answers stay on this phone until you send them. We use them only to build your store.</p>
+  <p class="foot">Your answers stay on this phone until you send them. We use them only to build your store.<span data-foot-studio></span></p>
 </div>
 <div class="nav hide" data-nav><div class="wrap">
   <button type="button" class="ghost" data-back>Back</button>
@@ -132,10 +140,12 @@
 <script>
 /* ============ EDIT FOR YOUR STUDIO ============ */
 const STUDIO = {
-  name: '',                   // your studio name (leave empty to show nothing)
-  whatsapp: '919999999999',   // country code + number, digits only
+  name: 'ShopCraft Studios',  // your studio name (leave empty to show nothing)
+  email: '',                  // studio email, shown only if sending fails (so they can email the file instead)
+  formEndpoint: '',           // Web app URL of the Google form receiver (intake-form/drive-receiver/Code.gs)
   productSheet: '',           // optional: link to your products spreadsheet (a Google Sheets "make a copy" link)
 };
+const FORM = 'start';         // which form this is: 'start' (full store) or 'preview'
 
 /* ============ QUESTIONS ============
    show: only for these shop types. req: needed (the client can still send without it).
@@ -296,10 +306,10 @@ app.innerHTML = welcome()
   + STEPS.map((s, i) => `<section class="screen" data-k="${i}"><div class="screen-head"><p class="eyebrow">Step ${i + 1} of ${STEPS.length}</p><h2>${s.title}</h2>${s.sub ? `<p>${esc(s.sub)}</p>` : ''}</div><div class="card"><form onsubmit="return false">${s.qs.map(question).join('')}</form></div></section>`).join('')
   + `<section class="screen" data-k="review"><div class="screen-head"><p class="eyebrow">Last step</p><h2>Check &amp; <em>send</em></h2><p>Tap Edit to change anything, then send everything to us in one go.</p></div><div data-missing></div><div class="rev" data-rev></div>
       <div class="send">
+        <div class="sending" data-sending role="status" aria-live="polite"></div>
         <button type="button" class="primary" data-share>Send answers &amp; pictures</button>
-        <button type="button" data-wa>Send a summary on WhatsApp</button>
-        <button type="button" class="ghost" data-dl>Download answers file</button>
-        <p class="note" data-send-note>On a phone, "Send answers &amp; pictures" opens WhatsApp or email with everything attached. On a computer it downloads one file: attach it in WhatsApp or email to us.</p>
+        <button type="button" class="ghost" data-dl>Download a copy of my answers</button>
+        <p class="note" data-send-note>One tap sends everything straight to us, pictures included. Please keep this page open until you see "Thank you".</p>
       </div></section>`
   + `<section class="screen" data-k="sent"><div class="card done"><h2>Thank <em>you!</em></h2><p class="lead" style="margin:12px auto 0">We have your answers. Next we send you two design options made from your logo, usually within 2 days.</p><p class="lead" style="margin:10px auto 0;font-size:15px">Your answers stay saved on this phone if you want to change something.</p><button type="button" style="margin-top:20px" data-go="review">Back to my answers</button></div></section>`;
 
@@ -442,21 +452,61 @@ const asFile = () => new File([JSON.stringify(answersFile(), null, 1)], fileName
 const dataUrlToFile = (f) => { const [h, b] = f.url.split(','); const bin = atob(b); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new File([u], f.name, { type: h.match(/:(.*?);/)[1] }); };
 function download() { const a = document.createElement('a'); a.href = URL.createObjectURL(asFile()); a.download = fileName(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }
 document.querySelector('[data-dl]').addEventListener('click', download);
-document.querySelector('[data-wa]').addEventListener('click', () => {
-  const t = summary();
-  window.open(`https://wa.me/${STUDIO.whatsapp}?text=${encodeURIComponent(t.length > 3500 ? t.slice(0, 3500) + '\n… (full answers in the file)' : t)}`, '_blank', 'noopener');
-});
-document.querySelector('[data-share]').addEventListener('click', async () => {
-  const list = [asFile(), ...(files.logo || []).map(dataUrlToFile)];
+// Sending: straight to the studio's Google Drive (drive-receiver/Code.gs) in small parts:
+// first the answers, then one picture at a time, then "finish" (which emails the studio).
+// For testing on this computer only, ?endpoint=http://localhost:PORT works on localhost/file pages.
+const endpoint = (() => {
+  const local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const o = new URLSearchParams(location.search).get('endpoint');
+  return (local && o) || STUDIO.formEndpoint;
+})();
+async function post(body, tries = 3) {
+  for (let t = 1; ; t++) {
+    try {
+      const r = await fetch(endpoint, { method: 'POST', body: JSON.stringify(body) }); // plain text body: no extra browser check needed
+      const j = await r.json();
+      if (j.ok) return j;
+      throw new Error(j.error || 'not saved');
+    } catch (e) { if (t >= tries) throw e; await new Promise((ok) => setTimeout(ok, 1500 * t)); }
+  }
+}
+const sendBox = document.querySelector('[data-sending]');
+const sendBtn = document.querySelector('[data-share]');
+function showSending(text, pct) { sendBox.className = 'sending on'; sendBox.innerHTML = `${esc(text)}<div class="bar"><i style="width:${pct}%"></i></div>`; }
+function showSendError() {
+  sendBox.className = 'sending on err';
+  sendBox.innerHTML = `<b>It didn't go through.</b> This is usually a weak internet connection. Your answers are still saved on this phone.<br><br>
+    1. Tap <b>Send answers &amp; pictures</b> again (try on Wi-Fi if you can).<br>
+    2. Still stuck? Tap <b>Download a copy of my answers</b>${STUDIO.email ? ` and email the file to <a href="mailto:${esc(STUDIO.email)}?subject=${encodeURIComponent('Store form: ' + (data.brandName || ''))}">${esc(STUDIO.email)}</a>` : ' and send the file to us'}.`;
+}
+sendBtn.addEventListener('click', async () => {
+  if (!endpoint) { download(); document.querySelector('[data-send-note]').innerHTML = `<b>Downloaded "${esc(fileName())}".</b> Please send this file to us${STUDIO.email ? ` at ${esc(STUDIO.email)}` : ''}.`; return; }
+  const all = answersFile(); const pics = Object.entries(all.uploads).flatMap(([k, list]) => list.map((f, i) => ({ k, i, f })));
+  delete all.uploads;
+  all.files = pics.map(({ k, i, f }) => ({ key: k, n: i + 1, name: f.name, type: f.type }));
+  sendBtn.disabled = true;
   try {
-    if (navigator.canShare?.({ files: list })) { await navigator.share({ files: list, title: `${data.brandName || 'Store'} answers`, text: `Store answers from ${data.brandName || 'our brand'}` }); go('sent'); return; }
-  } catch (e) { if (e.name === 'AbortError') return; }
-  download();
-  document.querySelector('[data-send-note]').innerHTML = `<b>Downloaded "${esc(fileName())}".</b> Now attach it in WhatsApp or email and send it to us.`;
+    showSending('Sending your answers…', 5);
+    const { id } = await post({ action: 'start', form: FORM, slug: all.config.projectSlug, answers: all, summary: summary() });
+    for (const [n, { k, i, f }] of pics.entries()) {
+      showSending(`Sending picture ${n + 1} of ${pics.length}…`, 10 + Math.round((n / Math.max(1, pics.length)) * 80));
+      await post({ action: 'file', id, key: k, n: i + 1, name: f.name, type: f.type, data: f.url.split(',')[1] });
+    }
+    showSending('Almost done…', 95);
+    await post({ action: 'finish', id });
+    sendBox.className = 'sending'; data._sentAt = new Date().toISOString(); localStorage.setItem(KEY, JSON.stringify(data));
+    go('sent');
+  } catch (e) { console.error(e); showSendError(); }
+  finally { sendBtn.disabled = false; }
 });
 
 /* ============ START ============ */
-document.querySelector('[data-studio]').textContent = STUDIO.name || '\u00a0';
+const MARK = '<svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c4572e"/><path d="M9 12.5h14l-1.1 10.6a2 2 0 0 1-2 1.8h-7.8a2 2 0 0 1-2-1.8z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M12.6 12.5v-1.6a3.4 3.4 0 0 1 6.8 0v1.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M16 15.6l.85 1.85 1.85.85-1.85.85L16 21l-.85-1.85-1.85-.85 1.85-.85z" fill="#fff"/></svg>';
+if (STUDIO.name) {
+  const [first, ...rest] = STUDIO.name.split(' ');
+  document.querySelector('[data-studio]').innerHTML = `<span class="brand">${MARK}<span><b>${esc(first)}</b>${rest.length ? `<small>${esc(rest.join(' '))}</small>` : ''}</span></span>`;
+  document.querySelector('[data-foot-studio]').textContent = ` \u00b7 ${STUDIO.name}`;
+} else document.querySelector('[data-studio]').textContent = '\u00a0';
 fill(); applyType();
 loadFiles().then(() => Object.keys(files).forEach(drawThumbs));
 go('welcome');
