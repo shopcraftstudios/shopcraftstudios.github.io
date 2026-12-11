@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#faf8f4">
+<title>Your online store · Brand questionnaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ EDIT FOR YOUR STUDIO: colours ============ */
+  :root {
+    --paper: #faf8f4; --card: #ffffff; --ink: #1c1c1e; --soft: #5f5f66; --mute: #8b8b92;
+    --line: #e4e1da; --field: #d6d2c9; --grid: rgba(28, 28, 30, .05); --tint: #f1eee7; --ok: #2f6b4f; --warn: #9a3b2a;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink); font: 16px/1.55 var(--sans); background-color: var(--paper);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px; background-attachment: fixed;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+  .top { padding: 22px 0 6px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .studio { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+  .saved { font-size: 12px; color: var(--ok); opacity: 0; transition: opacity .3s; }
+  .saved.on { opacity: 1; }
+  h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; margin: 0; }
+  h1 { font-size: clamp(42px, 12vw, 66px); line-height: .96; }
+  h1 em, h2 em { font-style: italic; }
+  h2 { font-size: clamp(34px, 9vw, 46px); line-height: 1; }
+  .lead { color: var(--soft); font-size: 17px; margin: 14px 0 0; max-width: 52ch; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: 0 1px 0 rgba(0,0,0,.02), 0 14px 34px -24px rgba(0,0,0,.2); }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin: 0 0 8px; }
+  .progress { position: sticky; top: 0; z-index: 5; background: rgba(250, 248, 244, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .progress .wrap { display: flex; align-items: center; gap: 14px; padding-top: 12px; padding-bottom: 12px; font-size: 13px; color: var(--soft); }
+  .bar { flex: 1; height: 3px; background: var(--line); border-radius: 9px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .4s ease; }
+  main { padding: 12px 0 150px; }
+  .screen { display: none; animation: in .35s ease both; }
+  .screen.on { display: block; }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .screen { animation: none; } }
+  .screen-head { margin: 14px 0 18px; }
+  .screen-head p { color: var(--soft); margin: 10px 0 0; }
+  .need { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .need li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+  .need .ic { width: 40px; height: 40px; border-radius: 12px; background: var(--tint); display: grid; place-items: center; }
+  .need b { display: block; font-weight: 600; }
+  .need span { color: var(--soft); font-size: 14px; }
+  .tag { display: inline-block; font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--field); color: var(--soft); margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+  .tag.req { border-color: var(--ink); color: var(--ink); }
+  details.how { margin-top: 8px; font-size: 14px; }
+  details.how summary { cursor: pointer; font-weight: 600; color: var(--ink); min-height: 36px; display: flex; align-items: center; gap: 8px; list-style: none; }
+  details.how summary::-webkit-details-marker { display: none; }
+  details.how summary::before { content: "+"; display: inline-grid; place-items: center; width: 20px; height: 20px; border: 1px solid var(--ink); border-radius: 99px; font-size: 14px; line-height: 1; }
+  details.how[open] summary::before { content: "–"; }
+  details.how ol { margin: 6px 0 0; padding-left: 20px; color: var(--soft); }
+  details.how li { margin: 3px 0; }
+  .q { padding: 18px 0; border-top: 1px solid var(--line); }
+  .q:first-child { border-top: 0; padding-top: 2px; }
+  .q > label:not(.drop), .q > .label { display: block; font-weight: 600; margin-bottom: 4px; }
+  .hint { display: block; color: var(--soft); font-size: 14px; font-weight: 400; margin-bottom: 10px; }
+  input[type=text], input[type=email], input[type=tel], input[type=url], input[type=number], input[type=date], textarea {
+    width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--field); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; transition: border-color .15s, box-shadow .15s; }
+  textarea { min-height: 104px; resize: vertical; }
+  input:focus, textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px rgba(28,28,30,.08); }
+  ::placeholder { color: #a6a6ad; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--field); border-radius: 99px; background: #fff; cursor: pointer; font-size: 15px; transition: background .15s, color .15s, border-color .15s; user-select: none; }
+  .chips input, .types input { position: absolute; opacity: 0; pointer-events: none; }
+  .chips label:has(input:checked) { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chips label:has(input:focus-visible), .types label:has(input:focus-visible) { box-shadow: 0 0 0 4px rgba(28,28,30,.15); }
+  .types { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .types label { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 16px; min-height: 116px; border: 1px solid var(--field); border-radius: 16px; background: #fff; cursor: pointer; transition: background .15s, box-shadow .15s; }
+  .types label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--tint); }
+  .types .em { font-family: var(--serif); font-size: 28px; line-height: 1; margin-bottom: 6px; }
+  .types b { font-weight: 600; } .types span { font-size: 13px; color: var(--soft); }
+  .drop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 120px; padding: 18px; border: 1.5px dashed #c9c4b9; border-radius: 16px; background: #fff; text-align: center; cursor: pointer; transition: background .15s, border-color .15s; }
+  .drop:hover, .drop.over { border-color: var(--ink); background: var(--tint); }
+  .drop:has(input:focus-visible) { box-shadow: 0 0 0 4px rgba(28,28,30,.15); }
+  .drop b { font-weight: 600; } .drop span { font-size: 13px; color: var(--soft); }
+  .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; margin-top: 12px; }
+  .thumbs:empty { display: none; }
+  .thumbs figure { position: relative; margin: 0; aspect-ratio: 1; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+  .thumbs img { width: 100%; height: 100%; object-fit: contain; }
+  .thumbs button { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; min-height: 0; padding: 0; border-radius: 99px; border: 0; background: rgba(28,28,30,.82); color: #fff; font-size: 13px; }
+  .or { display: flex; align-items: center; gap: 10px; color: var(--mute); font-size: 13px; margin: 14px 0 10px; }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .hide { display: none !important; }
+  button, .btn { font: inherit; font-weight: 600; min-height: 50px; padding: 0 22px; border-radius: 99px; border: 1px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; transition: transform .1s, background .15s; }
+  button:active { transform: scale(.98); }
+  button:focus-visible { outline: 3px solid rgba(28,28,30,.25); outline-offset: 2px; }
+  .primary { background: var(--ink); color: #fff; }
+  .ghost { border-color: transparent; background: transparent; }
+  .nav { position: fixed; inset: auto 0 0 0; z-index: 6; background: rgba(250, 248, 244, .94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-top: 1px solid var(--line); }
+  .nav .wrap { display: flex; gap: 10px; padding-top: 12px; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .nav .primary { flex: 1; }
+  .rev { display: grid; gap: 12px; }
+  .rev section { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .rev h3 { margin: 0 0 8px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .rev h3 button { min-height: 38px; padding: 0 16px; font-size: 13px; }
+  .rev dl { margin: 0; font-size: 14px; }
+  .rev dt { color: var(--soft); } .rev dd { margin: 0 0 8px; white-space: pre-wrap; word-break: break-word; }
+  .missing { border: 1px solid var(--warn); color: var(--warn); background: #fbf2ef; border-radius: 14px; padding: 12px 14px; font-size: 14px; margin-bottom: 12px; }
+  .missing a { font-weight: 600; }
+  .send { display: grid; gap: 10px; margin-top: 18px; }
+  .send .note { font-size: 13px; color: var(--soft); text-align: center; margin: 4px 0 0; }
+  .done { text-align: center; padding: 30px 18px; }
+  .foot { color: var(--mute); font-size: 13px; text-align: center; margin: 28px 0 0; }
+  @media (max-width: 420px) { .card { padding: 16px; } .need li { padding: 12px; gap: 10px; } }
+</style>
+</head>
+<body>
+<div class="progress hide" data-progress><div class="wrap"><span data-step-label>Step 1</span><div class="bar"><i data-bar></i></div><span data-pct>0%</span></div></div>
+<div class="wrap">
+  <div class="top"><span class="studio" data-studio></span><span class="saved" data-saved>Saved ✓</span></div>
+  <main id="app"></main>
+  <p class="foot">Your answers stay on this phone until you send them. We use them only to build your store.</p>
+</div>
+<div class="nav hide" data-nav><div class="wrap">
+  <button type="button" class="ghost" data-back>Back</button>
+  <button type="button" class="primary" data-next>Next</button>
+</div></div>
+
+<script>
+/* ============ EDIT FOR YOUR STUDIO ============ */
+const STUDIO = {
+  name: '',                   // your studio name (leave empty to show nothing)
+  whatsapp: '919999999999',   // country code + number, digits only
+  productSheet: '',           // optional: link to your products spreadsheet (a Google Sheets "make a copy" link)
+};
+
+/* ============ QUESTIONS ============
+   show: only for these shop types. req: needed (the client can still send without it).
+   types: text | long | email | tel | url | number | date | one | many | shop | upload  */
+const STEPS = [
+ { title: 'What kind of <em>shop</em>?', sub: 'This keeps the questions short: you only see what fits your products.', qs: [
+   { k: 'shopType', type: 'shop', l: 'Kind of shop', req: 1, opts: [['fashion', 'Aa', 'Clothing & fashion', 'Sizes, colours, occasions'], ['beauty', '✿', 'Beauty & care', 'Skin, hair, shades, ml'], ['kids', '☺', 'Kids & toys', 'Ages, skills, gifting'], ['general', '◇', 'Something else', 'Home, food, gifts, decor']] },
+   { k: 'brandName', l: 'Your brand name', h: 'Exactly as customers should see it: spelling and capitals.', req: 1, ph: 'e.g. Nike' },
+ ] },
+ { title: 'Your <em>brand</em>', sub: 'How it looks and feels. We design two options from your logo.', qs: [
+   { k: 'logo', type: 'upload', l: 'Your logo', h: 'The best quality you have: PNG with a clear background, SVG, or a large JPG. A photo of a printed logo is fine to start.', max: 2, req: 1, alt: 'logoLink' },
+   { k: 'legalName', l: 'Registered business name', h: 'For bills and policies. Leave empty if the same as the brand.' },
+   { k: 'tagline', l: 'Tagline or one-line description', ph: 'e.g. Breathable cotton for everyday' },
+   { k: 'feel', type: 'many', l: 'How should the shop feel?', h: 'Pick up to 3.', opts: ['Premium', 'Minimal', 'Warm & friendly', 'Playful', 'Bold', 'Natural', 'Festive', 'Young & trendy', 'Clean & clinical'] },
+   { k: 'refSites', type: 'long', l: '2 or 3 websites or Instagram pages you love', h: 'And one line on what you like in each.', req: 1, ph: 'e.g. @adidas: the clean product photos and bold type' },
+   { k: 'refShots', type: 'upload', l: 'Screenshots of designs you like', h: 'Optional. Up to 4 pictures.', max: 4 },
+   { k: 'avoid', l: 'Anything you never want on your site?', ph: 'Colours, styles or words' },
+   { k: 'brandColours', l: 'Brand colour codes, if you have them', h: 'If not, we take them from your logo.', ph: 'e.g. #1F4D3A' },
+ ] },
+ { title: 'How customers <em>reach</em> you', qs: [
+   { k: 'whatsapp', type: 'tel', l: 'WhatsApp number for orders', req: 1, ph: '10-digit mobile' },
+   { k: 'email', type: 'email', l: 'Email for orders and support', req: 1, h: 'A separate Gmail for the business is best.', ph: 'yourbrand@gmail.com' },
+   { k: 'instagram', l: 'Instagram', req: 1, ph: '@yourbrand' },
+   { k: 'phone', type: 'tel', l: 'Support phone, if different' },
+   { k: 'store', type: 'long', l: 'A shop or studio customers can visit?', h: 'Address and opening hours. Leave empty if online only.', show: ['fashion', 'beauty', 'general'] },
+   { k: 'videoCall', type: 'one', l: 'Offer a free video call to see pieces live?', h: 'A button on every product that opens WhatsApp.', show: ['fashion'], opts: ['Yes', 'No', 'Later'] },
+ ] },
+ { title: 'Your <em>products</em>', sub: 'A first idea is enough. Details come later.', qs: [
+   { k: 'whatYouSell', type: 'long', l: 'What do you sell, and who buys it?', req: 1, ph: 'e.g. Cotton kurtas for women 25–45, office and festive wear' },
+   { k: 'categories', type: 'long', l: 'Product groups', h: 'These become the menu of your shop.', req: 1, ph: 'e.g. Kurtas, Co-ord sets, Dresses, Dupattas' },
+   { k: 'productCount', type: 'number', l: 'Roughly how many products at launch?' },
+   { k: 'hasVariants', type: 'one', l: 'Do products come in sizes or colours?', opts: ['Sizes and colours', 'Only sizes', 'Only colours / shades', 'No'] },
+   { k: 'sizes', l: 'Your sizes, small to big', h: 'Or 28, 30, 32 · Free size · 50 ml, 100 ml', ph: 'XS, S, M, L, XL, 2XL', show: ['fashion', 'beauty', 'general'] },
+   { k: 'sizeChart', type: 'upload', l: 'Your size chart', h: 'A photo or screenshot is fine.', max: 2, show: ['fashion'], alt: 'sizeChartLink' },
+   { k: 'colours', l: 'Colours you use most', ph: 'Ivory, Dusty pink, Bottle green', show: ['fashion', 'beauty', 'general'] },
+   { k: 'occasions', l: 'Occasions or collections to shop by', ph: 'Festive, Office, Wedding guest, Everyday', show: ['fashion'] },
+   { k: 'concerns', l: 'Concerns or types to shop by', ph: 'Hair fall, Frizz, Dry skin, Acne', show: ['beauty'] },
+   { k: 'ages', l: 'Age groups', ph: '1–2, 2–4, 4–6, 6+', show: ['kids'] },
+   { k: 'readyOrMade', type: 'one', l: 'Ready to ship, or made after the order?', show: ['fashion', 'general'], opts: ['Ready to ship', 'Made to order', 'Both'] },
+   { k: 'madeDays', l: 'If made to order: days to make', ph: 'e.g. 7–10 days', show: ['fashion', 'general'] },
+   { k: 'productInfo', type: 'many', l: 'Details to show on each product', opts: ['Fabric / material', 'Fit', 'Wash care', 'Length', 'Ingredients', 'How to use', 'What\'s in the box', 'Shelf life'] },
+   { k: 'bestsellers', type: 'long', l: 'Your 4 to 8 bestsellers' },
+ ] },
+ { title: 'Photos & <em>product list</em>', sub: 'Big files go in Google Drive: share one link with us. It can come a few days later.', qs: [
+   { k: 'photosLink', type: 'url', l: 'Google Drive folder with product photos', req: 1, drive: 1, h: 'One folder per product, named like the product. 3–6 bright photos each, same background. Clothing: front, back, fabric close-up, one worn photo.', ph: 'https://drive.google.com/…' },
+   { k: 'sheetLink', type: 'url', l: 'Your product list (spreadsheet)', sheet: 1, h: 'Name, price, MRP, stock, sizes, colours, short description. A WhatsApp catalogue link also works.', ph: 'Google Sheets or Drive link' },
+   { k: 'productPhotos', type: 'upload', l: 'Or add a few photos here to get started', h: 'Up to 8. Enough for the design; the full set still goes in Drive.', max: 8 },
+   { k: 'reels', type: 'long', l: 'Instagram reels or videos to show on the site', ph: 'Paste links' },
+ ] },
+ { title: 'Offers, payments & <em>delivery</em>', qs: [
+   { k: 'offers', type: 'long', l: 'Offers you want', ph: 'e.g. Buy any 3, get 10% off · Free gift above ₹1,999 · WELCOME10 for first orders' },
+   { k: 'upi', l: 'UPI ID customers pay to', ph: 'yourbrand@okaxis' },
+   { k: 'razorpay', type: 'one', l: 'Card and UPI checkout on the site (Razorpay)?', h: 'Orders confirm themselves. Needs a Razorpay account in the business name (a few days to approve).', opts: ['Yes, I have an account', 'Yes, help me sign up', 'Not now'] },
+   { k: 'where', type: 'one', l: 'Where do you deliver?', opts: ['All India', 'Some states', 'My city only', 'India + abroad'] },
+   { k: 'fees', type: 'long', l: 'Delivery fee by area, and free above ₹…', ph: 'e.g. Rajasthan ₹50, rest of India ₹80, free above ₹1,499' },
+   { k: 'dispatch', l: 'Days to dispatch after payment', ph: 'e.g. 1–2 days' },
+   { k: 'courier', l: 'Courier you use', ph: 'e.g. Shiprocket, Delhivery' },
+ ] },
+ { title: 'Policies & <em>business</em>', sub: 'Required by Indian e-commerce rules. We draft the policies; your CA or lawyer checks them.', qs: [
+   { k: 'exchange', type: 'one', l: 'Size exchange?', show: ['fashion'], opts: ['Yes, within 7 days, unworn', 'Yes, other rule', 'No exchanges'] },
+   { k: 'damage', type: 'long', l: 'Damaged or wrong item: what do you do?', ph: 'e.g. Report within 48 hours with an unboxing video; we replace it' },
+   { k: 'refunds', type: 'long', l: 'Refunds and cancellations' },
+   { k: 'address', type: 'long', l: 'Full business address', h: 'Shown in the footer and policies.', req: 1 },
+   { k: 'jurisdiction', l: 'City and state for legal matters', req: 1, ph: 'e.g. Jaipur, Rajasthan' },
+   { k: 'grievance', type: 'long', l: 'Grievance Officer: name, email, phone', h: 'A real person who handles complaints. Can be you.', req: 1 },
+   { k: 'gst', l: 'GSTIN, if registered' },
+   { k: 'licence', l: 'Any licence to show', ph: 'FSSAI, BIS, cosmetics…', show: ['beauty', 'kids', 'general'] },
+ ] },
+ { title: 'Your <em>words</em>', sub: 'Optional. We can draft these from a few facts.', qs: [
+   { k: 'story', type: 'long', l: 'Your story', h: 'Who started it, when and why. A few lines is plenty.' },
+   { k: 'promises', l: '4 short promises', ph: 'Handmade · Pure cotton · Easy exchange · Ships in 48 hours' },
+   { k: 'faq', type: 'long', l: 'Questions customers ask you most, with answers' },
+   { k: 'reviewsLink', type: 'url', l: 'Real customer reviews (screenshots in Drive)', drive: 1, h: 'Only genuine reviews, shared with the customer\'s OK.' },
+ ] },
+ { title: 'Team & <em>launch</em>', qs: [
+   { k: 'ownerEmail', type: 'email', l: 'Owner login email', h: 'Controls everything in your admin panel.', req: 1 },
+   { k: 'team', type: 'long', l: 'Team who need access', ph: 'Name, email, role: Manager / Packing / View only' },
+   { k: 'domain', l: 'Your web address', h: 'If you have one, and where you bought it. If not, write 3 choices.', ph: 'e.g. yourbrand.in (bought on GoDaddy)' },
+   { k: 'gmail', type: 'email', l: 'Business Gmail for the free accounts', h: 'Hosting, database and email are made in your name.' },
+   { k: 'launchDate', type: 'date', l: 'When would you like to launch?' },
+   { k: 'festival', l: 'Any sale or festival to aim for?' },
+ ] },
+];
+
+/* ============ STORAGE: answers in localStorage, pictures in IndexedDB (too big for localStorage) ============ */
+const KEY = 'store-intake-v2';
+const data = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } })();
+const idb = new Promise((ok) => { try { const r = indexedDB.open('store-intake', 1); r.onupgradeneeded = () => r.result.createObjectStore('files'); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); } catch { ok(null); } });
+const fileStore = async (mode, fn) => { const db = await idb; if (!db) return null; return new Promise((ok) => { const tx = db.transaction('files', mode); const req = fn(tx.objectStore('files')); tx.oncomplete = () => ok(req?.result); tx.onerror = () => ok(null); }); };
+const ALLQ = STEPS.flatMap((s) => s.qs);
+const files = {};
+const saveFiles = (k) => fileStore('readwrite', (s) => s.put(files[k] || [], k));
+const loadFiles = async () => { for (const q of ALLQ) if (q.type === 'upload') files[q.k] = (await fileStore('readonly', (s) => s.get(q.k))) || []; };
+let savedT;
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(data));
+  const s = document.querySelector('[data-saved]'); s.classList.add('on'); clearTimeout(savedT); savedT = setTimeout(() => s.classList.remove('on'), 1400);
+}
+
+/* ============ SCREENS ============ */
+const app = document.getElementById('app');
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const plain = (t) => t.replace(/<\/?em>/g, '');
+const ICON = {
+  logo: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
+  drive: '<path d="M8.5 3h7l6 10.5-3.5 6.5h-12L2.5 13.5z"/><path d="M8.5 3l6.5 10.5H2.5M15.5 3L9 13.5l3 6.5"/>',
+  sheet: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/>',
+  id: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h3"/>',
+  pay: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>',
+};
+const svg = (k) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+const DRIVE_HOW = `<details class="how"><summary>How to share a Google Drive link</summary><ol>
+  <li>Open the <b>Google Drive</b> app or drive.google.com and make a folder, e.g. "My brand photos".</li>
+  <li>Inside it, make one folder per product and add its photos.</li>
+  <li>On the main folder tap <b>⋮ → Share → General access</b> and choose <b>Anyone with the link · Viewer</b>.</li>
+  <li>Tap <b>Copy link</b> and paste it here.</li></ol></details>`;
+
+function welcome() {
+  return `<section class="screen" data-k="welcome">
+    <p class="eyebrow">Brand questionnaire</p>
+    <h1>Let's build your <em>online store</em>.</h1>
+    <p class="lead">About 15 minutes, one small step at a time. Answers save on this phone as you go, so you can stop and come back. Not sure about something? Skip it; everything can be changed later.</p>
+    <div class="card" style="margin-top:26px">
+      <p class="eyebrow">Keep these ready</p>
+      <ul class="need">
+        <li><span class="ic">${svg('logo')}</span><div><b>Your logo <span class="tag req">Needed</span></b><span>Upload it right here from your phone, or share it from Google Drive.</span></div></li>
+        <li><span class="ic">${svg('drive')}</span><div><b>Product photos in Google Drive <span class="tag req">Needed</span></b><span>One folder per product, 3–6 bright photos each. Can come a few days later.</span>${DRIVE_HOW}</div></li>
+        <li><span class="ic">${svg('sheet')}</span><div><b>Your product list <span class="tag">Later is fine</span></b><span>Name, price, MRP, stock, sizes and colours. ${STUDIO.productSheet ? `Use <a href="${esc(STUDIO.productSheet)}" target="_blank" rel="noopener">our spreadsheet</a>.` : 'We send you a ready spreadsheet.'}</span></div></li>
+        <li><span class="ic">${svg('id')}</span><div><b>Business details <span class="tag req">Needed</span></b><span>Business address, GSTIN if any, and a contact person for complaints (required by law).</span></div></li>
+        <li><span class="ic">${svg('pay')}</span><div><b>Payment details <span class="tag">Later is fine</span></b><span>Your UPI ID, and a Razorpay account if you want card payments on the site.</span></div></li>
+      </ul>
+    </div>
+    <div style="margin-top:22px;display:grid;gap:10px" data-start></div>
+  </section>`;
+}
+function question(q) {
+  const show = q.show ? ` data-show="${q.show.join(' ')}"` : '';
+  const req = q.req ? '<span class="tag req">Needed</span>' : '';
+  const hint = q.h ? `<span class="hint">${esc(q.h)}</span>` : '';
+  const id = 'q_' + q.k;
+  if (q.type === 'shop') return `<div class="q" role="radiogroup" aria-label="Kind of shop"><div class="types">${q.opts.map(([v, em, a, b]) => `<label><input type="radio" name="${q.k}" value="${v}"><span class="em" aria-hidden="true">${em}</span><b>${esc(a)}</b><span>${esc(b)}</span></label>`).join('')}</div></div>`;
+  if (q.type === 'one' || q.type === 'many') {
+    const t = q.type === 'one' ? 'radio' : 'checkbox';
+    return `<div class="q"${show}><span class="label" id="${id}">${esc(q.l)} ${req}</span>${hint}<div class="chips" role="group" aria-labelledby="${id}">${q.opts.map((o) => `<label><input type="${t}" name="${q.k}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div></div>`;
+  }
+  if (q.type === 'upload') {
+    return `<div class="q"${show}><span class="label">${esc(q.l)} ${req}</span>${hint}
+      <label class="drop" data-drop="${q.k}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><input type="file" accept="image/*,.svg,.pdf" ${q.max > 1 ? 'multiple' : ''} data-file="${q.k}" aria-label="${esc(q.l)}: add pictures"><b>Tap to add ${q.max > 1 ? 'pictures' : 'a picture'}</b><span>From your gallery or files${q.max > 1 ? ` · up to ${q.max}` : ''}</span></label>
+      <div class="thumbs" data-thumbs="${q.k}"></div>
+      ${q.alt ? `<div class="or">or paste a Google Drive link</div><input type="url" name="${q.alt}" placeholder="https://drive.google.com/…" aria-label="${esc(q.l)}: Google Drive link">` : ''}</div>`;
+  }
+  const extra = (q.drive || q.sheet ? DRIVE_HOW : '') + (q.sheet && STUDIO.productSheet ? `<p class="hint" style="margin-top:8px">No list yet? <a href="${esc(STUDIO.productSheet)}" target="_blank" rel="noopener">Make a copy of our spreadsheet</a>.</p>` : '');
+  if (q.type === 'long') return `<div class="q"${show}><label for="${id}">${esc(q.l)} ${req}</label>${hint}<textarea id="${id}" name="${q.k}" maxlength="3000" placeholder="${esc(q.ph || '')}"></textarea>${extra}</div>`;
+  const it = { email: 'email', tel: 'tel', url: 'url', number: 'number', date: 'date' }[q.type] || 'text';
+  return `<div class="q"${show}><label for="${id}">${esc(q.l)} ${req}</label>${hint}<input id="${id}" name="${q.k}" type="${it}" maxlength="500" placeholder="${esc(q.ph || '')}"${it === 'tel' ? ' inputmode="tel" autocomplete="tel"' : ''}${it === 'email' ? ' autocomplete="email"' : ''}${it === 'number' ? ' inputmode="numeric" min="0"' : ''}>${extra}</div>`;
+}
+app.innerHTML = welcome()
+  + STEPS.map((s, i) => `<section class="screen" data-k="${i}"><div class="screen-head"><p class="eyebrow">Step ${i + 1} of ${STEPS.length}</p><h2>${s.title}</h2>${s.sub ? `<p>${esc(s.sub)}</p>` : ''}</div><div class="card"><form onsubmit="return false">${s.qs.map(question).join('')}</form></div></section>`).join('')
+  + `<section class="screen" data-k="review"><div class="screen-head"><p class="eyebrow">Last step</p><h2>Check &amp; <em>send</em></h2><p>Tap Edit to change anything, then send everything to us in one go.</p></div><div data-missing></div><div class="rev" data-rev></div>
+      <div class="send">
+        <button type="button" class="primary" data-share>Send answers &amp; pictures</button>
+        <button type="button" data-wa>Send a summary on WhatsApp</button>
+        <button type="button" class="ghost" data-dl>Download answers file</button>
+        <p class="note" data-send-note>On a phone, "Send answers &amp; pictures" opens WhatsApp or email with everything attached. On a computer it downloads one file: attach it in WhatsApp or email to us.</p>
+      </div></section>`
+  + `<section class="screen" data-k="sent"><div class="card done"><h2>Thank <em>you!</em></h2><p class="lead" style="margin:12px auto 0">We have your answers. Next we send you two design options made from your logo, usually within 2 days.</p><p class="lead" style="margin:10px auto 0;font-size:15px">Your answers stay saved on this phone if you want to change something.</p><button type="button" style="margin-top:20px" data-go="review">Back to my answers</button></div></section>`;
+
+/* ============ ANSWERS ============ */
+const fields = () => app.querySelectorAll('input[name], textarea[name]');
+function fill() {
+  fields().forEach((el) => {
+    const v = data[el.name];
+    if (el.type === 'checkbox' || el.type === 'radio') el.checked = [].concat(v ?? []).includes(el.value);
+    else if (v != null) el.value = v;
+  });
+}
+function readField(el) {
+  if (el.type === 'checkbox') { const v = [...app.querySelectorAll(`input[name="${el.name}"]:checked`)].map((i) => i.value); if (v.length) data[el.name] = v; else delete data[el.name]; }
+  else if (el.type === 'radio') data[el.name] = el.value;
+  else if (el.value.trim()) data[el.name] = el.value.trim(); else delete data[el.name];
+}
+function applyType() {
+  const t = data.shopType;
+  app.querySelectorAll('[data-show]').forEach((el) => el.classList.toggle('hide', !!t && !el.dataset.show.split(' ').includes(t)));
+}
+app.addEventListener('input', (e) => { if (e.target.name && e.target.type !== 'file') { readField(e.target); save(); } });
+app.addEventListener('change', (e) => {
+  const el = e.target;
+  if (el.dataset?.file) { addFiles(el.dataset.file, el.files); el.value = ''; return; }
+  if (!el.name) return;
+  if (el.name === 'feel' && app.querySelectorAll('input[name="feel"]:checked').length > 3) el.checked = false;
+  readField(el); save(); applyType();
+});
+
+/* ============ PICTURES: made smaller on the phone before saving ============ */
+const shrink = (file) => new Promise((ok) => {
+  const asIs = () => { const r = new FileReader(); r.onload = () => ok({ name: file.name, type: file.type || 'application/octet-stream', url: r.result }); r.onerror = () => ok(null); r.readAsDataURL(file); };
+  if (!file.type.startsWith('image/') || file.type === 'image/svg+xml' || file.size < 400_000) return asIs();
+  const img = new Image(); const src = URL.createObjectURL(file);
+  img.onload = () => {
+    const sc = Math.min(1, 1800 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas'); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(src);
+    const png = file.type === 'image/png'; // keep see-through logo backgrounds
+    ok({ name: file.name.replace(/\.\w+$/, '') + (png ? '.png' : '.jpg'), type: png ? 'image/png' : 'image/jpeg', url: c.toDataURL(png ? 'image/png' : 'image/jpeg', 0.86) });
+  };
+  img.onerror = () => { URL.revokeObjectURL(src); asIs(); }; // e.g. HEIC on a computer: keep the original
+  img.src = src;
+});
+function drawThumbs(k) {
+  const box = app.querySelector(`[data-thumbs="${k}"]`); if (!box) return;
+  box.innerHTML = (files[k] || []).map((f, i) => `<figure>${/^image\/(png|jpe?g|webp|gif|svg\+xml)$/.test(f.type) ? `<img src="${f.url}" alt="${esc(f.name)}">` : `<span style="display:grid;place-items:center;height:100%;font-size:12px;padding:6px;text-align:center;word-break:break-all">${esc(f.name)}</span>`}<button type="button" data-rm="${k}:${i}" aria-label="Remove ${esc(f.name)}">✕</button></figure>`).join('');
+}
+async function addFiles(k, list) {
+  const q = ALLQ.find((x) => x.k === k);
+  for (const f of [...list].slice(0, 12)) {
+    if ((files[k] || []).length >= q.max) { alert(`Up to ${q.max} here. For more, use the Google Drive link.`); break; }
+    if (f.size > 25_000_000) { alert(`${f.name} is too large (over 25 MB). Please share it in Google Drive instead.`); continue; }
+    const s = await shrink(f); if (s) (files[k] ||= []).push(s);
+  }
+  drawThumbs(k); await saveFiles(k); save();
+}
+app.addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (!b) return; e.preventDefault(); const [k, i] = b.dataset.rm.split(':'); files[k].splice(+i, 1); drawThumbs(k); saveFiles(k); });
+app.addEventListener('dragover', (e) => { const d = e.target.closest('[data-drop]'); if (d) { e.preventDefault(); d.classList.add('over'); } });
+app.addEventListener('dragleave', (e) => e.target.closest?.('[data-drop]')?.classList.remove('over'));
+app.addEventListener('drop', (e) => { const d = e.target.closest('[data-drop]'); if (!d) return; e.preventDefault(); d.classList.remove('over'); addFiles(d.dataset.drop, e.dataTransfer.files); });
+
+/* ============ MOVING BETWEEN STEPS ============ */
+let cur = 'welcome';
+const nav = document.querySelector('[data-nav]'), prog = document.querySelector('[data-progress]');
+function go(k) {
+  cur = k;
+  app.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.dataset.k === String(k)));
+  const i = typeof k === 'number' ? k : null;
+  nav.classList.toggle('hide', i === null);
+  prog.classList.toggle('hide', k === 'welcome' || k === 'sent');
+  const pct = k === 'review' || k === 'sent' ? 100 : i === null ? 0 : Math.round((i / STEPS.length) * 100);
+  document.querySelector('[data-bar]').style.width = pct + '%';
+  document.querySelector('[data-pct]').textContent = pct + '%';
+  document.querySelector('[data-step-label]').textContent = k === 'review' ? 'Review' : `Step ${(i ?? 0) + 1} of ${STEPS.length}`;
+  if (i !== null) { document.querySelector('[data-next]').textContent = i === STEPS.length - 1 ? 'Review answers' : 'Next'; data._at = i; localStorage.setItem(KEY, JSON.stringify(data)); }
+  if (k === 'review') review();
+  if (k === 'welcome') startButtons();
+  scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+function startButtons() {
+  const started = Object.keys(data).some((k) => k !== '_at');
+  document.querySelector('[data-start]').innerHTML = started
+    ? `<button type="button" class="primary" data-go="${typeof data._at === 'number' ? data._at : 0}">Continue where you left off</button><button type="button" data-go="review">Review and send</button>`
+    : '<button type="button" class="primary" data-go="0">Start</button>';
+}
+document.querySelector('[data-next]').addEventListener('click', () => go(cur < STEPS.length - 1 ? cur + 1 : 'review'));
+document.querySelector('[data-back]').addEventListener('click', () => go(cur > 0 ? cur - 1 : 'welcome'));
+app.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(/^\d+$/.test(g.dataset.go) ? +g.dataset.go : g.dataset.go); } });
+
+/* ============ REVIEW + SEND ============ */
+const visible = (q) => !q.show || !data.shopType || q.show.includes(data.shopType);
+const answered = (q) => q.type === 'upload' ? (files[q.k] || []).length > 0 || !!data[q.alt] : data[q.k] != null && data[q.k] !== '';
+const shown = (q) => {
+  if (q.type === 'upload') { const n = (files[q.k] || []).length; return [n ? `${n} picture${n > 1 ? 's' : ''}` : '', data[q.alt] ? 'Drive link' : ''].filter(Boolean).join(' + '); }
+  if (q.type === 'shop') return q.opts.find((o) => o[0] === data[q.k])?.[2] ?? '';
+  return [].concat(data[q.k]).join(', ');
+};
+function review() {
+  const miss = [];
+  document.querySelector('[data-rev]').innerHTML = STEPS.map((s, i) => {
+    const qs = s.qs.filter(visible);
+    qs.filter((q) => q.req && !answered(q)).forEach((q) => miss.push([i, q.l]));
+    const rows = qs.filter(answered).map((q) => `<dt>${esc(q.l)}</dt><dd>${esc(shown(q))}</dd>`).join('');
+    return `<section><h3>${esc(plain(s.title))}<button type="button" data-go="${i}">Edit</button></h3>${rows ? `<dl>${rows}</dl>` : '<p style="margin:0;color:var(--mute);font-size:14px">Nothing yet</p>'}</section>`;
+  }).join('');
+  document.querySelector('[data-missing]').innerHTML = miss.length ? `<div class="missing"><b>Still needed.</b> You can send now and add these later:<br>${miss.map(([i, l]) => `<a href="#" data-go="${i}">${esc(l)}</a>`).join(' · ')}</div>` : '';
+}
+function summary() {
+  const out = [`*New store: ${data.brandName || '(brand)'}*`, ''];
+  for (const s of STEPS) {
+    const qs = s.qs.filter(visible).filter(answered);
+    if (!qs.length) continue;
+    out.push(`*${plain(s.title)}*`);
+    for (const q of qs) out.push(`• ${q.l}: ${shown(q)}${q.type === 'upload' && (files[q.k] || []).length ? ' (in the answers file)' : ''}${q.type === 'upload' && data[q.alt] ? ' ' + data[q.alt] : ''}`);
+    out.push('');
+  }
+  return out.join('\n').trim();
+}
+// The answers file: everything typed, the pictures, and a ready start for the store kit (new-store.mjs reads "config").
+function answersFile() {
+  const d = { ...data }; delete d._at;
+  const digits = (s) => String(s || '').replace(/\D/g, '');
+  const wa = digits(d.whatsapp); const wa12 = wa.length === 10 ? '91' + wa : wa;
+  const name = d.brandName || 'My Brand';
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'mybrand';
+  const letters = name.replace(/[^A-Za-z]/g, '').toUpperCase();
+  const prefix = ((letters[0] || 'S') + letters.slice(1).replace(/[AEIOU]/g, '') + 'XX').slice(0, 3);
+  return { _about: 'Answers from the store questionnaire. Give this file to Claude with the store kit.', savedAt: new Date().toISOString(), answers: d,
+    uploads: Object.fromEntries(Object.entries(files).filter(([, v]) => v.length)),
+    config: { folderName: `${slug}-store`, projectSlug: slug, preset: d.shopType || 'general', brandName: name, legalName: (d.legalName || name).toUpperCase(), tagline: d.tagline || '', mascotName: '', orderPrefix: prefix,
+      domain: (d.domain || '').match(/[a-z0-9-]+\.(co\.in|in|com|store|shop|net|org)\b/i)?.[0]?.toLowerCase() || `${slug}.in`,
+      instagramHandle: (d.instagram || '').replace(/^.*instagram\.com\//, '').replace(/^@/, '').replace(/[/?].*$/, ''),
+      whatsappDigits: wa12, whatsappDisplay: wa12 ? `+${wa12.slice(0, 2)} ${wa12.slice(2, 7)} ${wa12.slice(7)}` : '', supportEmail: d.email || '', upiId: d.upi || '',
+      upiPayeeName: (d.legalName || name).toUpperCase(), jurisdiction: d.jurisdiction || '', sizes: d.sizes || '', colours: {} } };
+}
+const fileName = () => `${answersFile().config.projectSlug}-answers.json`;
+const asFile = () => new File([JSON.stringify(answersFile(), null, 1)], fileName(), { type: 'application/json' });
+const dataUrlToFile = (f) => { const [h, b] = f.url.split(','); const bin = atob(b); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new File([u], f.name, { type: h.match(/:(.*?);/)[1] }); };
+function download() { const a = document.createElement('a'); a.href = URL.createObjectURL(asFile()); a.download = fileName(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }
+document.querySelector('[data-dl]').addEventListener('click', download);
+document.querySelector('[data-wa]').addEventListener('click', () => {
+  const t = summary();
+  window.open(`https://wa.me/${STUDIO.whatsapp}?text=${encodeURIComponent(t.length > 3500 ? t.slice(0, 3500) + '\n… (full answers in the file)' : t)}`, '_blank', 'noopener');
+});
+document.querySelector('[data-share]').addEventListener('click', async () => {
+  const list = [asFile(), ...(files.logo || []).map(dataUrlToFile)];
+  try {
+    if (navigator.canShare?.({ files: list })) { await navigator.share({ files: list, title: `${data.brandName || 'Store'} answers`, text: `Store answers from ${data.brandName || 'our brand'}` }); go('sent'); return; }
+  } catch (e) { if (e.name === 'AbortError') return; }
+  download();
+  document.querySelector('[data-send-note]').innerHTML = `<b>Downloaded "${esc(fileName())}".</b> Now attach it in WhatsApp or email and send it to us.`;
+});
+
+/* ============ START ============ */
+document.querySelector('[data-studio]').textContent = STUDIO.name || '\u00a0';
+fill(); applyType();
+loadFiles().then(() => Object.keys(files).forEach(drawThumbs));
+go('welcome');
+</script>
+</body>
+</html>
